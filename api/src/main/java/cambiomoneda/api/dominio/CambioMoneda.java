@@ -1,0 +1,61 @@
+package cambiomoneda.api.dominio;
+
+import java.sql.Date;
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "cambiomoneda")
+public class CambioMoneda {
+
+    @Id
+    @Column(name = "id")
+    @GeneratedValue(strategy = GenerationType.AUTO, generator = "secuencia_cambiomoneda")
+    @SequenceGenerator(name = "secuencia_cambiomoneda", sequenceName = "secuencia_cambiomoneda", allocationSize = 1)
+
+    private long id;
+
+    @ManyToOne
+    @JoinColumn(name = "idmoneda", referencedColumnName = "id")
+    private Moneda moneda;
+
+    @Column(name = "fecha")
+    private Date fecha;
+
+    @Column(name = "cambio")
+    private double valor;
+
+    public CambioMoneda() {
+    }
+
+    public CambioMoneda(Moneda moneda, Date fecha, double valor) {
+        this.moneda = moneda;
+        this.fecha = fecha;
+        this.valor = valor;
+    }
+
+    public Moneda getMoneda() {
+        return moneda;
+    }
+
+    public void setMoneda(Moneda moneda) {
+        this.moneda = moneda;
+    }
+
+    public Date getFecha() {
+        return fecha;
+    }
+
+    public void setFecha(Date fecha) {
+        this.fecha = fecha;
+    }
+
+    public double getValor() {
+        return valor;
+    }
+
+    public void setValor(double valor) {
+        this.valor = valor;
+    }
+
+}
+
